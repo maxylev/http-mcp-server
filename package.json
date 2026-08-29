@@ -1,0 +1,35 @@
+{
+  "name": "http-mcp-server",
+  "version": "0.1.0",
+  "description": "Minimal HTTP Model Context Protocol (MCP) server exposing an echo tool",
+  "main": "index.js",
+  "bin": {
+    "http-mcp-server": "index.js"
+  },
+  "files": [
+    "index.js"
+  ],
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "http",
+    "server",
+    "echo"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.9.1",
+    "prettier": "^3.9.6"
+  }
+}

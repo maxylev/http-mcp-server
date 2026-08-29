@@ -137,6 +137,22 @@ function decodeMcpName(value) {
   }
 }
 
+function expectedMcpName(msg) {
+  const params = msg.params || {};
+  switch (msg.method) {
+    case "tools/call":
+      return params.name;
+    case "resources/read":
+      return params.uri;
+    case "tasks/get":
+    case "tasks/update":
+    case "tasks/cancel":
+      return params.taskId;
+    default:
+      return undefined;
+  }
+}
+
 function validateHeaders(headers, msg) {
   const headerVersion = headers["mcp-protocol-version"];
   const headerMethod = headers["mcp-method"];
@@ -170,12 +186,12 @@ function validateHeaders(headers, msg) {
 
   if (
     headerName !== undefined &&
-    decodeMcpName(headerName) !== msg.params?.name
+    decodeMcpName(headerName) !== expectedMcpName(msg)
   ) {
     return rpcError(
       msg.id,
       -32020,
-      `Header mismatch: Mcp-Name header value '${headerName}' does not match body value '${msg.params?.name}'`,
+      `Header mismatch: Mcp-Name header value '${headerName}' does not match body value '${expectedMcpName(msg)}'`,
     );
   }
 
@@ -472,7 +488,12 @@ function handleRequest(req, res) {
         msg.id,
         completeResult({
           supportedVersions: SUPPORTED_VERSIONS,
-          capabilities: { extensions: { [TASKS_EXTENSION]: {} } },
+          capabilities: {
+            extensions: { [TASKS_EXTENSION]: {} },
+            tools: {},
+          },
+          ttlMs: 0,
+          cacheScope: "public",
           instructions:
             "http-mcp-server exposes synchronous echo/arithmetic tools and the thx_slow_echo task tool. " +
             "Clients declaring the io.modelcontextprotocol/tasks extension capability receive a task handle " +

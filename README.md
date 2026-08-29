@@ -21,10 +21,10 @@ The server listens on `http://127.0.0.1:8456/mcp`.
 
 ## Configuration
 
-| Variable | Default     | Description          |
-| -------- | ----------- | -------------------- |
-| `PORT`   | `8456`      | Listening port       |
-| `HOST`   | `127.0.0.1` | Listening interface  |
+| Variable | Default     | Description         |
+| -------- | ----------- | ------------------- |
+| `PORT`   | `8456`      | Listening port      |
+| `HOST`   | `127.0.0.1` | Listening interface |
 
 ## Endpoints
 
@@ -40,12 +40,12 @@ The server listens on `http://127.0.0.1:8456/mcp`.
 
 ## Tools
 
-| Tool            | Description                                                        |
-| --------------- | ------------------------------------------------------------------ |
-| `thx_echo`      | Echoes the given text back as `echo:<text>`                        |
-| `thx_add`       | Sums `numbers` as `sum:<n>`                                        |
-| `thx_upper`     | Uppercases `text` as `upper:<TEXT>`                                |
-| `thx_time`      | Returns the current UTC time as `time:<ISO 8601>`                  |
+| Tool            | Description                                                                                                |
+| --------------- | ---------------------------------------------------------------------------------------------------------- |
+| `thx_echo`      | Echoes the given text back as `echo:<text>`                                                                |
+| `thx_add`       | Sums `numbers` as `sum:<n>`                                                                                |
+| `thx_upper`     | Uppercases `text` as `upper:<TEXT>`                                                                        |
+| `thx_time`      | Returns the current UTC time as `time:<ISO 8601>`                                                          |
 | `thx_slow_echo` | Async task tool: echoes after `delayMs`; optionally pauses for an approval elicitation (`requireApproval`) |
 
 ### `thx_slow_echo` example

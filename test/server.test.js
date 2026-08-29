@@ -397,6 +397,35 @@ test("Mcp-Name header must match the tool name", async () => {
   });
 });
 
+test("Mcp-Name header on tasks/get must match the taskId", async () => {
+  await withServer(async (port) => {
+    const call = await rpcCall(port, "tools/call", {
+      name: "thx_slow_echo",
+      arguments: { text: "routed", delayMs: 1000 },
+      _meta: tasksMeta(),
+    });
+    const taskId = call.body.result.taskId;
+
+    const wrong = await rpcCall(
+      port,
+      "tasks/get",
+      { taskId, _meta: tasksMeta() },
+      { "Mcp-Method": "tasks/get", "Mcp-Name": "other-task" },
+    );
+    assert.equal(wrong.status, 400);
+    assert.equal(wrong.body.error.code, -32020);
+
+    const ok = await rpcCall(
+      port,
+      "tasks/get",
+      { taskId, _meta: tasksMeta() },
+      { "Mcp-Method": "tasks/get", "Mcp-Name": taskId },
+    );
+    assert.equal(ok.status, 200);
+    assert.equal(ok.body.result.taskId, taskId);
+  });
+});
+
 test("Base64-encoded Mcp-Name is decoded before comparison", async () => {
   await withServer(async (port) => {
     const encoded = `=?base64?${Buffer.from("thx_echo").toString("base64")}?=`;
